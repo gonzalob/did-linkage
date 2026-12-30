@@ -29,4 +29,5 @@ jobs:
           fi
       - run: npm ci
       - run: npm run check
-      - run: npm publish --provenance
+      - run: npm install -g npm@latest
+      - run: npm stage publish --provenance
