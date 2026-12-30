@@ -1,0 +1,10 @@
+{
+  "entry": [
+    "src/index.ts!",
+    "src/context.ts!",
+    "src/connectors/openpgp.ts!",
+    "src/connectors/jose.ts!",
+    "src/connectors/nodeCrypto.ts!"
+  ],
+  "project": ["src/**/*.ts!", "tests/**/*.ts"]
+}

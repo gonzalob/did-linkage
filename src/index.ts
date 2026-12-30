@@ -1,0 +1,76 @@
+export { SOCIAL_CONTEXT_V1, SOCIAL_NAMESPACE } from "./context.js";
+export {
+  isSocialProfileCredential,
+  socialAccountOf,
+  verifySocialCredentialEvidence,
+} from "./credential.js";
+export {
+  assembleDidConfiguration,
+  buildDomainLinkageEntry,
+  type ClockWindow,
+  DID_CONFIGURATION_CONTEXT,
+  type DidConfigurationReading,
+  type DidConfigurationResource,
+  type DomainLinkageCredential,
+  type DomainLinkageEntry,
+  type DomainLinkageEntryFailure,
+  type DomainLinkageRequest,
+  type DomainLinkageRequestInput,
+  type DomainLinkageResourceOutcome,
+  type DomainLinkageResult,
+  type DomainLinkageVerifyDeps,
+  declaredExpiryOf,
+  didConfigurationUrl,
+  linkedDidOf,
+  originFromDid,
+  type PublishedLinkageEntry,
+  readDidConfiguration,
+  verifyDomainLinkage,
+  verifyDomainLinkageJwt,
+  verifyDomainLinkageResource,
+} from "./domainLinkage.js";
+export {
+  createFetchReader,
+  type FetchReadError,
+  type FetchReaderOptions,
+} from "./fetchReader.js";
+export {
+  buildLinkageClaims,
+  extractLinkageJws,
+  handlesMatch,
+  isLinkageClaims,
+  verifyLinkageJws,
+} from "./linkageJws.js";
+export {
+  type GitHubEvidenceTarget,
+  parseGitHubEvidenceUrl,
+} from "./platforms/github.js";
+export {
+  type BuildLinkageClaimsInput,
+  type ClearsignedVerification,
+  type ClearsignedVerifier,
+  type EvidenceFetchRole,
+  type EvidenceReader,
+  type ExpectedLinkage,
+  type InvalidSocialCredentialReason,
+  isSocialPlatform,
+  type JwsVerification,
+  type LinkageCauses,
+  type LinkageClaimField,
+  type LinkageClaims,
+  type LinkageJwsHeader,
+  type LinkageJwsResult,
+  type LinkageJwsVerifier,
+  type LinkageProofRequest,
+  type ReadResult,
+  SOCIAL_PLATFORMS,
+  type SocialAccount,
+  type SocialCredentialEvidenceResult,
+  type SocialPlatform,
+  type SocialProofFailure,
+  type SocialProofInput,
+  type SocialProofPorts,
+  type SocialProofResult,
+  type VerifiedCredentialEvidence,
+} from "./types.js";
+export { verifySocialProof } from "./verifySocialProof.js";

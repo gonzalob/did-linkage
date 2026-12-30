@@ -1,0 +1,71 @@
+{
+  "name": "@gonz0/did-linkage",
+  "version": "0.1.0",
+  "description": "Bidirectional DID linkage proof builder and verifier with optional crypto connectors.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gonzalob/did-linkage.git"
+  },
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./context": {
+      "types": "./dist/context.d.ts",
+      "import": "./dist/context.js"
+    },
+    "./openpgp": {
+      "types": "./dist/connectors/openpgp.d.ts",
+      "import": "./dist/connectors/openpgp.js"
+    },
+    "./jose": {
+      "types": "./dist/connectors/jose.d.ts",
+      "import": "./dist/connectors/jose.js"
+    },
+    "./node-crypto": {
+      "types": "./dist/connectors/nodeCrypto.d.ts",
+      "import": "./dist/connectors/nodeCrypto.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "audit:unused": "knip",
+    "audit:unreachable": "knip --production",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run audit:unused && npm run audit:unreachable && npm run build && npm run test",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "jose": "^6.0.0",
+    "openpgp": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "jose": {
+      "optional": true
+    },
+    "openpgp": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^24.0.0",
+    "jose": "^6.3.1",
+    "knip": "^6.59.0",
+    "openpgp": "^6.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
