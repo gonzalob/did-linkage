@@ -367,26 +367,35 @@ export const verifyDomainLinkageJwt = async <JwsCause = unknown>(
   jwt: string,
   { origin, verifyJws, now }: DomainLinkageVerifyDeps<JwsCause>,
 ): Promise<DomainLinkageEntry<JwsCause>> => {
+  const window = toClockWindow(now);
+  const declared = parseJwtPayload(jwtPayloadOf(jwt));
+  if (declared === undefined) {
+    return invalid(linkedDidOf(jwt), { kind: "malformed_credential" });
+  }
+
+  const precheck = checkCredentialClaims<JwsCause>(declared, origin, window);
+  if (precheck.kind === "invalid") return precheck;
+
   const verification = await verifyJws(jwt);
   if (verification.kind === "invalid") {
-    return invalid(linkedDidOf(jwt), {
+    return invalid(declared.iss, {
       kind: "signature_invalid",
       cause: verification.cause,
     });
   }
   if (verification.kind === "unconfirmed") {
-    return invalid(linkedDidOf(jwt), {
+    return invalid(declared.iss, {
       kind: "signature_unconfirmed",
       cause: verification.cause,
     });
   }
 
-  const payload = parseJwtPayload(verification.claims);
-  if (payload === undefined) {
-    return invalid(linkedDidOf(jwt), { kind: "malformed_credential" });
+  const verifiedPayload = parseJwtPayload(verification.claims);
+  if (verifiedPayload === undefined) {
+    return invalid(declared.iss, { kind: "malformed_credential" });
   }
 
-  return checkCredentialClaims(payload, origin, toClockWindow(now));
+  return checkCredentialClaims(verifiedPayload, origin, window);
 };
 
 export const verifyDomainLinkageResource = async <JwsCause = unknown>(

@@ -96,9 +96,26 @@ export const verifySocialCredentialEvidence = async <
     };
   }
 
+  const subjectId = isRecord(vc.credentialSubject)
+    ? vc.credentialSubject.id
+    : undefined;
+  if (!isString(subjectId) || subjectId.trim() !== verifiedIssuerDid.trim()) {
+    return {
+      kind: "invalid_credential",
+      reason: "subject_mismatch",
+      platform: network,
+      handle: username,
+    };
+  }
+
   const evidenceUrls = extractEvidenceUrls(vc);
   if (evidenceUrls === undefined) {
-    return { kind: "invalid_credential", reason: "missing_evidence" };
+    return {
+      kind: "invalid_credential",
+      reason: "missing_evidence",
+      platform: network,
+      handle: username,
+    };
   }
 
   const buildInput = (evidenceUrl: string): SocialProofInput | undefined => {
@@ -121,14 +138,24 @@ export const verifySocialCredentialEvidence = async <
   };
 
   if (network === "pgp" && (url === undefined || url.trim().length === 0)) {
-    return { kind: "invalid_credential", reason: "missing_pgp_key_url" };
+    return {
+      kind: "invalid_credential",
+      reason: "missing_pgp_key_url",
+      platform: network,
+      handle: username,
+    };
   }
 
   const evidences: VerifiedCredentialEvidence[] = [];
   for (const evidenceUrl of evidenceUrls) {
     const input = buildInput(evidenceUrl);
     if (input === undefined) {
-      return { kind: "invalid_credential", reason: "missing_pgp_key_url" };
+      return {
+        kind: "invalid_credential",
+        reason: "missing_pgp_key_url",
+        platform: network,
+        handle: username,
+      };
     }
 
     const result = await verifySocialProof(input, ports);

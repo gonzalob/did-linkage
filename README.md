@@ -25,7 +25,7 @@ Install optional peer dependencies only for the connectors you use:
 | Subpath | Contents |
 | --- | --- |
 | `@gonz0/did-linkage` | Social linkage (`buildLinkageClaims`, `verifyLinkageJws`, `verifySocialProof`, `verifySocialCredentialEvidence`, `socialAccountOf`, `isSocialProfileCredential`, `parseGitHubEvidenceUrl`), Domain Linkage (`buildDomainLinkageEntry`, `assembleDidConfiguration`, `didConfigurationUrl`, `originFromDid`, `readDidConfiguration`, `verifyDomainLinkage`, `verifyDomainLinkageResource`, `verifyDomainLinkageJwt`), shared helpers (`createFetchReader`, `handlesMatch`) |
-| `@gonz0/did-linkage/context` | `SOCIAL_CONTEXT_V1`, `SOCIAL_NAMESPACE` |
+| `@gonz0/did-linkage/contexts/social-v1.json` | JSON-LD context (`https://w3id.org/people/gonzalob/social#`) |
 | `@gonz0/did-linkage/node-crypto` | `createNodeCryptoEd25519JwsVerifier` |
 | `@gonz0/did-linkage/jose` | `createJoseEd25519JwsVerifier` |
 | `@gonz0/did-linkage/openpgp` | `createOpenPgpClearsignedVerifier` |

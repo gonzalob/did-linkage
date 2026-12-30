@@ -12,17 +12,15 @@
     "access": "public"
   },
   "files": [
-    "dist"
+    "dist",
+    "contexts"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./context": {
-      "types": "./dist/context.d.ts",
-      "import": "./dist/context.js"
-    },
+    "./contexts/social-v1.json": "./contexts/social-v1.json",
     "./openpgp": {
       "types": "./dist/connectors/openpgp.d.ts",
       "import": "./dist/connectors/openpgp.js"

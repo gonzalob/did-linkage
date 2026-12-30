@@ -1,10 +1,11 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import * as openpgp from "openpgp";
 import { describe, expect, it } from "vitest";
 import type { Ed25519DidDocument } from "../src/connectors/ed25519Multikey.js";
 import { createJoseEd25519JwsVerifier } from "../src/connectors/jose.js";
 import { createNodeCryptoEd25519JwsVerifier } from "../src/connectors/nodeCrypto.js";
 import { createOpenPgpClearsignedVerifier } from "../src/connectors/openpgp.js";
-import { SOCIAL_CONTEXT_V1, SOCIAL_NAMESPACE } from "../src/context.js";
 import {
   assembleDidConfiguration,
   buildDomainLinkageEntry,
@@ -227,10 +228,18 @@ describe.each(
   },
 );
 
-describe("context export", () => {
-  it("exports the v1 JSON-LD context and namespace", () => {
-    expect(SOCIAL_NAMESPACE).toBe("https://w3id.org/people/gonzalob/social#");
-    expect(SOCIAL_CONTEXT_V1["@context"].SocialProfileCredential).toBe(
+describe("static JSON-LD context", () => {
+  it("ships a valid contexts/social-v1.json", () => {
+    const staticJson = JSON.parse(
+      readFileSync(
+        path.join(import.meta.dirname, "..", "contexts", "social-v1.json"),
+        "utf8",
+      ),
+    ) as { "@context": Record<string, unknown> };
+    expect(staticJson["@context"].social).toBe(
+      "https://w3id.org/people/gonzalob/social#",
+    );
+    expect(staticJson["@context"].SocialProfileCredential).toBe(
       "social:SocialProfileCredential",
     );
   });

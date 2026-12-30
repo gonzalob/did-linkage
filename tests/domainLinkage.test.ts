@@ -203,4 +203,34 @@ describe("verifyDomainLinkage end-to-end", () => {
       reason: { kind: "signature_unconfirmed", cause: "resolver_timeout" },
     });
   });
+
+  it("does not invoke verifyJws for an already expired or wrong-origin entry", async () => {
+    const { did, kid, signJws: sign } = createEd25519Fixture();
+    const request = buildDomainLinkageEntry({
+      did,
+      origin: "https://example.com",
+      alg: "EdDSA",
+      kid,
+      issuedAt,
+      expiresAt,
+    });
+    const jwt = sign(request.signingInput);
+    let called = false;
+    const verifyJws = async () => {
+      called = true;
+      return { kind: "invalid" as const, cause: "should_not_run" };
+    };
+
+    const expired = await verifyDomainLinkageJwt(jwt, {
+      origin: "https://example.com",
+      verifyJws,
+      now: new Date("2028-01-01T00:00:00.000Z"),
+    });
+    expect(expired).toEqual({
+      kind: "invalid",
+      did,
+      reason: { kind: "expired", expiresAt: expiresAt.toISOString() },
+    });
+    expect(called).toBe(false);
+  });
 });

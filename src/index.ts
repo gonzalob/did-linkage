@@ -1,4 +1,3 @@
-export { SOCIAL_CONTEXT_V1, SOCIAL_NAMESPACE } from "./context.js";
 export {
   isSocialProfileCredential,
   socialAccountOf,

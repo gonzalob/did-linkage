@@ -153,13 +153,22 @@ export interface VerifiedCredentialEvidence {
 }
 
 export type InvalidSocialCredentialReason =
-  "missing_account_fields" | "missing_evidence" | "missing_pgp_key_url";
+  | "missing_account_fields"
+  | "subject_mismatch"
+  | "missing_evidence"
+  | "missing_pgp_key_url";
 
 export type SocialCredentialEvidenceResult<
   C extends LinkageCauses = LinkageCauses,
 > =
   | { kind: "not_applicable" }
-  | { kind: "invalid_credential"; reason: InvalidSocialCredentialReason }
+  | { kind: "invalid_credential"; reason: "missing_account_fields" }
+  | {
+      kind: "invalid_credential";
+      reason: "subject_mismatch" | "missing_evidence" | "missing_pgp_key_url";
+      platform: SocialPlatform;
+      handle: string;
+    }
   | { kind: "unsupported_platform"; platform: string; handle: string }
   | {
       kind: "evidence_failed";

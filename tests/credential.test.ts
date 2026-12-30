@@ -96,11 +96,38 @@ describe("verifySocialCredentialEvidence", () => {
     });
   });
 
+  it("returns invalid_credential with subject_mismatch when credentialSubject.id differs from verifiedIssuerDid", async () => {
+    const result = await verifySocialCredentialEvidence(
+      {
+        type: ["VerifiableCredential", "SocialProfileCredential"],
+        credentialSubject: {
+          id: "did:webvh:QmOther:other.example",
+          account: { network: "github", username: "acme-org" },
+        },
+        evidence: [
+          { id: "https://github.com/acme-org/.github/blob/main/did.txt" },
+        ],
+      },
+      DID,
+      {
+        read: async () => ({ kind: "ok", text: "" }),
+        verifyJws: async () => ({ kind: "invalid", cause: "unused" }),
+      },
+    );
+    expect(result).toEqual({
+      kind: "invalid_credential",
+      reason: "subject_mismatch",
+      platform: "github",
+      handle: "acme-org",
+    });
+  });
+
   it("returns invalid_credential when pgp key url is missing", async () => {
     const result = await verifySocialCredentialEvidence(
       {
         type: ["VerifiableCredential", "SocialProfileCredential"],
         credentialSubject: {
+          id: DID,
           account: { network: "pgp", username: "AABBCCDD" },
         },
         evidence: [{ id: "https://example.com/signatures/did.asc" }],
@@ -114,6 +141,8 @@ describe("verifySocialCredentialEvidence", () => {
     expect(result).toEqual({
       kind: "invalid_credential",
       reason: "missing_pgp_key_url",
+      platform: "pgp",
+      handle: "AABBCCDD",
     });
   });
 
